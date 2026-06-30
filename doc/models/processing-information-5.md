@@ -1,0 +1,43 @@
+
+# Processing Information 5
+
+*This model accepts additional fields of type Object.*
+
+## Structure
+
+`ProcessingInformation5`
+
+## Fields
+
+| Name | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `payment_solution` | `String` | Optional | Type of digital payment solution for the transaction. Possible Values:<br><br>- `visacheckout`: Visa Checkout. This value is required for Visa Checkout transactions. For details, see `payment_solution` field description in [Visa Checkout Using the REST API.](<br>- `001`: Apple Pay.<br>- `004`: Visa Acceptance In-App Solution.<br>- `005`: Masterpass. This value is required for Masterpass transactions on OmniPay Direct.<br>- `006`: Android Pay.<br>- `007`: Chase Pay.<br>- `008`: Samsung Pay.<br>- `012`: Google Pay.<br>- `013`: Visa Acceptance P2PE Decryption<br>- `014`: Mastercard credential on file (COF) payment network token. Returned in authorizations that use a payment network token associated with a TMS token.<br>- `015`: Visa credential on file (COF) payment network token. Returned in authorizations that use a payment network token associated with a TMS token.<br>- `027`: Click to Pay.<br><br>**Constraints**: *Maximum Length*: `12` |
+| `reconciliation_id` | `String` | Optional | Please check with Visa Acceptance customer support to see if your merchant account is configured correctly so you<br>can include this field in your request.<br><br>* For Payouts: max length for FDCCompass is String (22).<br><br>**Constraints**: *Maximum Length*: `60` |
+| `link_id` | `String` | Optional | Value that links the current authorization request to the original authorization request. Set this value<br>to the ID that was returned in the reply message from the original authorization request.<br><br>This value is used for:<br><br>- Partial authorizations<br>- Split shipments<br><br>**Constraints**: *Maximum Length*: `26` |
+| `report_group` | `String` | Optional | Attribute that lets you define custom grouping for your processor reports. This field is supported only for **Worldpay VAP**.<br><br>**Constraints**: *Maximum Length*: `25` |
+| `visa_checkout_id` | `String` | Optional | Identifier for the **Visa Checkout** order. Visa Checkout provides a unique order ID for every transaction in<br>the Visa Checkout **callID** field.<br><br>**Constraints**: *Maximum Length*: `48` |
+| `purchase_level` | `String` | Optional | Set this field to 3 to indicate that the request includes Level III data.<br><br>**Constraints**: *Maximum Length*: `1` |
+| `industry_data_type` | `String` | Optional | Indicates that the transaction includes industry-specific data.<br><br>Possible Values:<br><br>- `airline`<br>- `restaurant`<br>- `lodging`<br>- `auto_rental`<br>- `transit`<br>- `healthcare_medical`<br>- `healthcare_transit`<br>- `transit`<br><br>#### Card Present, Airlines and Auto Rental<br><br>You must set this field to `airline` in order for airline data to be sent to the processor. For example, if this<br>field is not set to `airline` or is not included in the request, no airline data is sent to the processor.<br><br>You must set this field to `restaurant` in order for restaurant data to be sent to the processor. When this field<br>is not set to `restaurant` or is not included in the request, no restaurant data is sent to the processor.<br><br>You must set this field to `auto_rental` in order for auto rental data to be sent to the processor. For example, if this<br>field is not set to `auto_rental` or is not included in the request, no auto rental data is sent to the processor.<br><br>Restaurant data is supported only on Visa Acceptance through VisaNet.<br><br>**Constraints**: *Maximum Length*: `20` |
+| `issuer` | [`Issuer`](../../doc/models/issuer.md) | Optional | - |
+| `authorization_options` | [`AuthorizationOptions4`](../../doc/models/authorization-options-4.md) | Optional | - |
+| `capture_options` | [`CaptureOptions2`](../../doc/models/capture-options-2.md) | Optional | - |
+| `loan_options` | [`LoanOptions`](../../doc/models/loan-options.md) | Optional | - |
+| `pay_by_points_indicator` | `TrueClass \| FalseClass` | Optional | Flag that indicates if the transaction is pay by points transaction<br>true: Transaction uses loyalty points<br>false: Transaction does not use loyalty points<br>Default: false |
+| `action_list` | `Array[String]` | Optional | Array of actions (one or more) to be included in the capture to invoke bundled services along with capture.<br><br>Possible values :<br><br>- `AP_CAPTURE`: Use this when Alternative Payment Capture service is requested. |
+| `additional_properties` | `Hash[String, Object]` | Optional | - |
+
+## Example
+
+```ruby
+processing_information5 = ProcessingInformation5.new(
+  payment_solution: 'paymentSolution0',
+  reconciliation_id: 'reconciliationId0',
+  link_id: 'linkId4',
+  report_group: 'reportGroup8',
+  visa_checkout_id: 'visaCheckoutId2',
+  additional_properties: {
+    'exampleAdditionalProperty' => JSON.parse('{"key1":"val1","key2":"val2"}')
+  }
+)
+```
+
